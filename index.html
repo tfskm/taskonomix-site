@@ -20,6 +20,133 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .navr{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mut)}
 .navr a:hover{color:#fff}
 .lang{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer}
+.hero{position:relative;text-align:center;padding:70px 0 90px;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.robot{width:150px;height:150px;margin:0 auto 18px;animation:float 3.5s ease-in-out infinite;filter:drop-shadow(0 12px 30px rgba(47,107,255,.6))}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.08;font-weight:900;letter-spacing:-1.5px}
+h1 span{background:linear-gradient(90deg,var(--gold),#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:600px;margin:16px auto 28px;color:var(--mut);font-size:18px}
+.btn{display:inline-block;padding:14px 28px;border-radius:14px;font-weight:800;font-size:17px;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 8px 30px rgba(91,70,255,.5);transition:.2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.alt{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(255,255,255,.2);margin-left:10px}
+.coin{position:absolute;z-index:0;pointer-events:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,var(--gold) 60%,#c98a00);display:grid;place-items:center;font-weight:900;color:#8a5a00;font-size:16px;box-shadow:0 4px 14px rgba(255,200,61,.5);animation:drift linear infinite;opacity:.55}
+h2{font-size:clamp(26px,4.5vw,38px);text-align:center;margin-bottom:10px;font-weight:900;letter-spacing:-.5px}
+.lead{text-align:center;color:var(--mut);max-width:620px;margin:0 auto 34px}
+section{padding:56px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:linear-gradient(160deg,var(--card),#0d1338);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:24px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:rgba(123,61,255,.6)}
+.ico{font-size:34px;margin-bottom:10px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#4a3000;font-weight:900;display:grid;place-items:center;margin-bottom:10px}
+.prize{border-color:rgba(255,200,61,.35)}
+.big{font-size:38px;font-weight:900;color:var(--gold);line-height:1}
+.links{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.link{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:.2s}
+.link:hover{background:rgba(47,107,255,.25);transform:translateY(-3px)}
+.link i{font-style:normal;font-size:28px}.link small{display:block;color:var(--mut)}
+.note{max-width:760px;margin:0 auto;text-align:center;color:var(--mut);font-size:13px;opacity:.85}
+footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid rgba(255,255,255,.07);margin-top:30px}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}.rv.on{opacity:1;transform:none}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(105vh)}}
+@media(max-width:560px){.btn.alt{margin:12px 0 0}.navr a.hide{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#top">Task<b>onomix</b></a>
+<div class="navr"><a class="hide" href="#how" data-i="nHow">Nasıl çalışır</a><a class="hide" href="#prizes" data-i="nPrize">Ödüller</a><a class="hide" href="#links" data-i="nLinks">Linkler</a><button class="lang" id="lang">EN</button></div></div></nav>
+
+<header class="hero" id="top"><div id="coins"></div><div class="wrap">
+<svg class="robot" viewBox="0 0 160 160" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bcd0ff"/></linearGradient></defs>
+<line x1="80" y1="14" x2="80" y2="32" stroke="#8fb0ff" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="12" r="7" fill="#ffc83d"/>
+<rect x="18" y="62" width="14" height="42" rx="7" fill="#2f6bff"/><rect x="128" y="62" width="14" height="42" rx="7" fill="#2f6bff"/>
+<rect x="28" y="30" width="104" height="96" rx="38" fill="url(#g)"/>
+<rect x="40" y="48" width="80" height="58" rx="26" fill="#0a1033"/>
+<ellipse class="eye" cx="62" cy="76" rx="10" ry="12" fill="#37e3ff"/><ellipse class="eye" cx="98" cy="76" rx="10" ry="12" fill="#37e3ff"/>
+<path d="M68 94q12 9 24 0" stroke="#37e3ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="80" cy="140" r="13" fill="#2f6bff"/><text x="80" y="146" text-anchor="middle" font-size="16" font-weight="900" fill="#ffc83d" font-family="system-ui">T</text>
+</svg>
+<h1><span>Taskonomix</span><br><em style="font-style:normal" data-i="h1">Görev yap, ödül kazan.</em></h1>
+<p class="sub" data-i="sub">Telegram içinde basit görevleri tamamla, puan topla, sezon ödüllerine ve çekilişlere katıl.</p>
+<a class="btn" href="https://t.me/TaskonomixBot" target="_blank" rel="noopener" data-i="cta">🚀 Telegram'da Başla</a>
+<a class="btn alt" href="#how" data-i="ctaHow">Nasıl çalışır?</a>
+</div></header>
+
+<section id="how"><div class="wrap">
+<h2 data-i="howT">Nasıl çalışır?</h2><p class="lead" data-i="howL">4 adımda başla. Kayıt formu yok, uygulama Telegram'ın içinde açılır.</p>
+<div class="grid">
+<div class="card rv"><div class="num">1</div><h3 data-i="s1t">Botu aç</h3><p data-i="s1">@TaskonomixBot'u başlat ve uygulamaya gir.</p></div>
+<div class="card rv"><div class="num">2</div><h3 data-i="s2t">Görev yap</h3><p data-i="s2">Görevleri tamamla, günlük çarkı çevir, quiz'e ve reklam kartına bak.</p></div>
+<div class="card rv"><div class="num">3</div><h3 data-i="s3t">Puan topla</h3><p data-i="s3">Puanların sezon sıralamasında yukarı çıkarır. Arkadaşlarını davet edersen komisyon kazanırsın.</p></div>
+<div class="card rv"><div class="num">4</div><h3 data-i="s4t">Ödülü al</h3><p data-i="s4">Ödüller GRAM olarak TON cüzdanına gönderilir.</p></div>
+</div></div></section>
+
+<section id="prizes"><div class="wrap">
+<h2 data-i="prT">Dağıtılan ödüller</h2><p class="lead" data-i="prL">Her sezon ödül havuzu, davet yarışı ve çekiliş vardır. Güncel miktarlar uygulamanın ana ekranında yazar.</p>
+<div class="grid">
+<div class="card prize rv"><div class="ico">🏆</div><h3 data-i="p1t">Sezon ödül havuzu</h3><div class="big">15+ GRAM</div><p data-i="p1">Havuz 15 GRAM ile başlar. Paket alan kişi sayısı arttıkça havuz büyür ve daha fazla kişi ödül alır.</p></div>
+<div class="card prize rv"><div class="ico">🤝</div><h3 data-i="p2t">Davet yarışı</h3><div class="big">GRAM</div><p data-i="p2">En çok kişiyi davet eden ilk sıralar ödül kazanır. Bot ve sahte hesapla davet yasaktır, banlanır.</p></div>
+<div class="card prize rv"><div class="ico">🎁</div><h3 data-i="p3t">Çekiliş</h3><div class="big">%25</div><p data-i="p3">Paket gelirinin %25'i, sıralama ödülü almayan paket sahipleri arasında çekilişle dağıtılır.</p></div>
+<div class="card prize rv"><div class="ico">⭐</div><h3 data-i="p4t">Sürpriz ödüller</h3><div class="big">+ Puan</div><p data-i="p4">Günlük giriş serisi, çark, quiz ve reklam izleme ile ekstra puan kazan.</p></div>
+</div>
+<p class="note" style="margin-top:22px" data-i="split">Paket gelirinin dağılımı: %50 ödül havuzu · %25 çekiliş · %25 hazine.</p>
+</div></section>
+
+<section id="links"><div class="wrap">
+<h2 data-i="liT">Resmi linkler</h2><p class="lead" data-i="liL">Taskonomix'in resmi hesapları ve ekibin ana kanalı.</p>
+<div class="links">
+<a class="link" href="https://t.me/TaskonomixBot" target="_blank" rel="noopener"><i>🤖</i><div><b>Telegram Bot</b><small>@TaskonomixBot</small></div></a>
+<a class="link" href="https://x.com/Taskonomix" target="_blank" rel="noopener"><i>🐦</i><div><b>X (Twitter)</b><small>@Taskonomix</small></div></a>
+<a class="link" href="https://t.me/PostModernEkonomistt" target="_blank" rel="noopener"><i>📣</i><div><b>Telegram Duyuru</b><small>PostModern Ekonomist</small></div></a>
+<a class="link" href="https://www.youtube.com/@PostModernEkonomist" target="_blank" rel="noopener"><i>▶️</i><div><b>YouTube</b><small>PostModern Ekonomist</small></div></a>
+</div></div></section>
+
+<section><div class="wrap"><p class="note" data-i="disc">Taskonomix bir yatırım tavsiyesi değildir; kazanç garantisi verilmez. Ödüller sezon kurallarına göre dağıtılır. Taskonomix dışındaki projelerin verdiği ödüllerden Taskonomix sorumlu değildir.</p></div></section>
+<footer>© 2026 Taskonomix · <span data-i="foot">Telegram'da görev yap, ödül kazan.</span></footer>
+
+<script>
+var T={tr:{},en:{nHow:"How it works",nPrize:"Prizes",nLinks:"Links",h1:"Do tasks, win rewards.",sub:"Complete simple tasks inside Telegram, collect points and join season prizes and raffles.",cta:"🚀 Start on Telegram",ctaHow:"How it works?",howT:"How it works?",howL:"Start in 4 steps. No sign-up form, the app opens inside Telegram.",s1t:"Open the bot",s1:"Start @TaskonomixBot and enter the app.",s2t:"Do tasks",s2:"Finish tasks, spin the daily wheel, play the quiz and check the ad card.",s3t:"Collect points",s3:"Points lift you up the season ranking. Invite friends and earn a commission.",s4t:"Get rewards",s4:"Rewards are sent as GRAM to your TON wallet.",prT:"Rewards we give out",prL:"Every season has a prize pool, an invite contest and a raffle. Current amounts are shown on the app home screen.",p1t:"Season prize pool",p1:"The pool starts at 15 GRAM. As more people buy packages the pool grows and more people win.",p2t:"Invite contest",p2:"Top inviters win GRAM. Inviting with bots or fake accounts is forbidden and gets banned.",p3t:"Raffle",p3:"25% of package revenue is raffled among package buyers who did not win a ranking prize.",p4t:"Surprise rewards",p4:"Earn extra points with the daily streak, wheel, quiz and rewarded ads.",split:"Package revenue split: 50% prize pool · 25% raffle · 25% treasury.",liT:"Official links",liL:"Taskonomix official accounts and the team's main channel.",disc:"Taskonomix is not investment advice and no earnings are guaranteed. Rewards are distributed under the season rules. Taskonomix is not responsible for rewards given by projects outside Taskonomix.",foot:"Do tasks on Telegram, win rewards."}};
+var els=document.querySelectorAll('[data-i]');els.forEach(function(e){T.tr[e.dataset.i]=e.innerHTML});
+var cur='tr';
+function setL(l){cur=l;document.documentElement.lang=l;els.forEach(function(e){e.innerHTML=T[l][e.dataset.i]});document.getElementById('lang').textContent=l==='tr'?'EN':'TR';try{localStorage.setItem('l',l)}catch(x){}}
+document.getElementById('lang').onclick=function(){setL(cur==='tr'?'en':'tr')};
+var sv;try{sv=localStorage.getItem('l')}catch(x){}
+if(sv==='en'||(!sv&&(navigator.language||'').slice(0,2)!=='tr'))setL('en');
+var c=document.getElementById('coins');
+for(var i=0;i<14;i++){var d=document.createElement('div');d.className='coin';d.textContent='T';d.style.left=(Math.random()*96)+'%';d.style.top=(-60-Math.random()*200)+'px';d.style.animationDuration=(9+Math.random()*10)+'s';d.style.animationDelay=(-Math.random()*14)+'s';c.appendChild(d)}
+var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(e,i){e.style.transitionDelay=(i%4)*.08+'s';io.observe(e)});
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taskonomix – Görev Yap, Ödül Kazan</title>
+<meta name="description" content="Taskonomix: Telegram'da görev yap, puan topla, sezon ödüllerini ve çekilişleri kazan.">
+<meta property="og:title" content="Taskonomix">
+<meta property="og:description" content="Telegram'da görev yap, puan topla, GRAM ödülleri kazan.">
+<style>
+:root{--bg:#070b24;--blue:#2f6bff;--purple:#7b3dff;--gold:#ffc83d;--card:#111a4a;--txt:#eaf0ff;--mut:#9fb0e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1200px 700px at 50% -10%,#1b2f8f 0%,var(--bg) 60%);color:var(--txt);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(7,11,36,.7);border-bottom:1px solid rgba(255,255,255,.07)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px}.logo b{color:var(--gold)}
+.navr{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--mut)}
+.navr a:hover{color:#fff}
+.lang{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:20px;padding:5px 12px;font-weight:700;cursor:pointer}
 .hero{position:relative;text-align:center;padding:70px 0 90px}
 .robot{width:150px;height:150px;margin:0 auto 18px;animation:float 3.5s ease-in-out infinite;filter:drop-shadow(0 12px 30px rgba(47,107,255,.6))}
 h1{font-size:clamp(34px,7vw,62px);line-height:1.08;font-weight:900;letter-spacing:-1.5px}
