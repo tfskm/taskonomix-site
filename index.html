@@ -55,7 +55,7 @@ footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;bor
 @keyframes drift{from{transform:translateY(0)}to{transform:translateY(105vh)}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:-40px;position:relative;z-index:2}
 .stat{text-align:center;padding:20px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
-.stat b{display:block;font-size:34px;color:var(--gold);font-weight:900;line-height:1.1}.stat span{color:var(--mut);font-size:14px}
+.stat{background:linear-gradient(160deg,rgba(47,107,255,.22),rgba(123,61,255,.14));transition:.25s}.stat:hover{transform:translateY(-5px);border-color:rgba(255,200,61,.6)}.stat b{display:block;font-size:44px;color:var(--gold);font-weight:900;line-height:1.1;text-shadow:0 4px 22px rgba(255,200,61,.45)}.stat b .cnt{font-size:inherit;color:inherit}.stat>span{color:var(--mut);font-size:14px}
 .flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin-bottom:34px}
 .node{flex:1 1 170px;max-width:215px;text-align:center;padding:20px 14px;border-radius:18px;background:linear-gradient(160deg,var(--card),#0d1338);border:1px solid rgba(255,255,255,.1);animation:glow 8s infinite}
 .node:nth-of-type(2){animation-delay:2s}.node:nth-of-type(3){animation-delay:4s}.node:nth-of-type(4){animation-delay:6s}
