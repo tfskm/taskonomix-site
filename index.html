@@ -53,13 +53,43 @@ footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;bor
 @keyframes float{50%{transform:translateY(-14px)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes drift{from{transform:translateY(0)}to{transform:translateY(105vh)}}
-@media(max-width:560px){.btn.alt{margin:12px 0 0}.navr a.hide{display:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:-40px;position:relative;z-index:2}
+.stat{text-align:center;padding:20px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:34px;color:var(--gold);font-weight:900;line-height:1.1}.stat span{color:var(--mut);font-size:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin-bottom:34px}
+.node{flex:1 1 170px;max-width:215px;text-align:center;padding:20px 14px;border-radius:18px;background:linear-gradient(160deg,var(--card),#0d1338);border:1px solid rgba(255,255,255,.1);animation:glow 8s infinite}
+.node:nth-of-type(2){animation-delay:2s}.node:nth-of-type(3){animation-delay:4s}.node:nth-of-type(4){animation-delay:6s}
+.node .ico{margin-bottom:6px}.node b{display:block;margin-bottom:4px}.node small{color:var(--mut);font-size:13px}
+.arr{align-self:center;font-size:28px;color:var(--gold);animation:nudge 1.6s ease-in-out infinite}
+.quiz{max-width:640px;margin:0 auto;padding:26px;border-radius:24px;background:linear-gradient(160deg,var(--card),#0d1338);border:1px solid rgba(123,61,255,.45);box-shadow:0 14px 50px rgba(47,107,255,.25)}
+.qtop{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;margin-bottom:10px}
+.tbar{height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:18px}
+.tbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold),#ff5d5d);animation:tm 8s linear forwards}
+.quiz.done .tbar i{animation-play-state:paused}
+.qq{font-size:20px;font-weight:800;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;margin-bottom:10px;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:.2s}
+.opt:hover{background:rgba(47,107,255,.3)}
+.quiz.done .opt{cursor:default;pointer-events:none}.opt.ok{background:rgba(40,200,120,.35);border-color:#28c878}.opt.bad{background:rgba(255,80,80,.3);border-color:#ff5050}
+.qres{min-height:22px;text-align:center;font-weight:800;color:var(--gold)}
+.qfacts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.chip{padding:8px 16px;border-radius:30px;background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.35);font-weight:700;font-size:14px}
+.tl{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;background:rgba(40,200,120,.2);color:#6ff0b0;margin-bottom:8px}
+.tag.live{background:rgba(255,200,61,.2);color:var(--gold)}
+.vids{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
+.vid{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#000;aspect-ratio:16/9}.vid iframe{width:100%;height:100%;border:0}
+.vcard{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;margin-top:26px;padding:22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.25)}
+.risk{max-width:760px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--mut);padding:14px 18px;border-radius:14px;background:rgba(255,200,61,.07);border:1px solid rgba(255,200,61,.25)}
+@keyframes glow{0%,30%,100%{box-shadow:none;border-color:rgba(255,255,255,.1)}10%{box-shadow:0 0 28px rgba(123,61,255,.75);border-color:rgba(123,61,255,.9)}}
+@keyframes nudge{50%{transform:translateX(7px)}}
+@keyframes tm{from{width:100%}to{width:0}}
+@media(max-width:560px){.arr{transform:rotate(90deg);width:100%;text-align:center;animation:none}.btn.alt{margin:12px 0 0}.navr a.hide{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#top">Task<b>onomix</b></a>
-<div class="navr"><a class="hide" href="#how" data-i="nHow">Nasıl çalışır</a><a class="hide" href="#prizes" data-i="nPrize">Ödüller</a><a class="hide" href="#links" data-i="nLinks">Linkler</a><button class="lang" id="lang">EN</button></div></div></nav>
+<div class="navr"><a class="hide" href="#how" data-i="nHow">Nasıl çalışır</a><a class="hide" href="#web3" data-i="nWeb3">Web3</a><a class="hide" href="#quiz" data-i="nQuiz">Yarışma</a><a class="hide" href="#prizes" data-i="nPrize">Ödüller</a><a class="hide" href="#past" data-i="nPast">Geçmiş</a><a class="hide" href="#links" data-i="nLinks">Linkler</a><button class="lang" id="lang">EN</button></div></div></nav>
 
 <header class="hero" id="top"><div id="coins"></div><div class="wrap">
 <svg class="robot" viewBox="0 0 160 160" aria-hidden="true">
@@ -78,6 +108,13 @@ footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;bor
 <a class="btn alt" href="#how" data-i="ctaHow">Nasıl çalışır?</a>
 </div></header>
 
+<div class="wrap"><div class="stats">
+<div class="stat rv"><b><span class="cnt" data-to="350">0</span>+</b><span data-i="st1">kullanıcı</span></div>
+<div class="stat rv"><b><span class="cnt" data-to="5">0</span></b><span data-i="st2">sezon tamamlandı / devam ediyor</span></div>
+<div class="stat rv"><b><span class="cnt" data-to="100">0</span></b><span data-i="st3">puan hoş geldin bonusu</span></div>
+<div class="stat rv"><b>0</b><span data-i="st4">yatırım gerekmez, ücretsiz başla</span></div>
+</div></div>
+
 <section id="how"><div class="wrap">
 <h2 data-i="howT">Nasıl çalışır?</h2><p class="lead" data-i="howL">4 adımda başla. Kayıt formu yok, uygulama Telegram'ın içinde açılır.</p>
 <div class="grid">
@@ -86,6 +123,38 @@ footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;bor
 <div class="card rv"><div class="num">3</div><h3 data-i="s3t">Puan topla</h3><p data-i="s3">Puanların sezon sıralamasında yukarı çıkarır. Arkadaşlarını davet edersen komisyon kazanırsın.</p></div>
 <div class="card rv"><div class="num">4</div><h3 data-i="s4t">Ödülü al</h3><p data-i="s4">Ödüller GRAM olarak TON cüzdanına gönderilir.</p></div>
 </div></div></section>
+
+<section id="web3"><div class="wrap">
+<h2 data-i="w3T">Web3 neden sana ödeme yapar?</h2><p class="lead" data-i="w3L">Web3 projeleri reklam şirketlerine değil, gerçek kullanıcılara ve topluluğa bütçe ayırır. Taskonomix bu görevleri tek yerde toplar.</p>
+<div class="flow rv">
+<div class="node"><div class="ico">🚀</div><b data-i="f1t">Proje</b><small data-i="f1">Yeni bir oyun ya da proje kullanıcı arar</small></div><div class="arr">➜</div>
+<div class="node"><div class="ico">📋</div><b data-i="f2t">Görev</b><small data-i="f2">Platformda basit bir görev yayınlar</small></div><div class="arr">➜</div>
+<div class="node"><div class="ico">🙋</div><b data-i="f3t">Sen</b><small data-i="f3">Görevi yapar, projeyi tanırsın</small></div><div class="arr">➜</div>
+<div class="node"><div class="ico">💎</div><b data-i="f4t">Ödül</b><small data-i="f4">Puan ve GRAM kazanırsın</small></div>
+</div>
+<div class="grid">
+<div class="card rv"><div class="ico">🎯</div><h3 data-i="w1t">Görev yap, para kazan</h3><p data-i="w1">Projeler, kullanıcı kazanmak için görev başına ödeme yapar. Sen de yorum yazar, kanala katılır, oyunu denersin; karşılığında puan toplarsın.</p></div>
+<div class="card rv"><div class="ico">🔑</div><h3 data-i="w2t">Cüzdan sende</h3><p data-i="w2">Ödüller GRAM olarak doğrudan kendi TON cüzdanına gönderilir. Şifre ya da kart bilgisi istemeyiz.</p></div>
+<div class="card rv"><div class="ico">🔍</div><h3 data-i="w3t">Şeffaf sistem</h3><p data-i="w3">Sezon kuralları, ödül havuzu ve sıralama herkese açıktır. Ödemeler blokzincirinde görülebilir.</p></div>
+<div class="card prize rv"><div class="ico">🌱</div><h3 data-i="w4t">Pasif gelir neden önemli?</h3><p data-i="w4">Tek bir gelire bağlı kalmamak, finansal dayanıklılık demektir. Web3'te görev, topluluk ve erken katılım ödülleri küçük ek gelir kaynakları olabilir. Gerçek pasif gelir zaman, öğrenme ve sabır ister; küçük başla, düzenli ol.</p></div>
+</div>
+<p class="risk rv" data-i="risk">Taskonomix hızlı zenginlik ya da sabit kazanç vaat etmez. Ödüller sezon kurallarına göre dağıtılır; kripto varlıkların değeri değişebilir. Para yatırmadan başlayabilirsin, paket alımı isteğe bağlıdır. Bu sayfa yatırım tavsiyesi değildir.</p>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+<h2 data-i="qT">🧠 Günlük Bilgi Yarışması</h2><p class="lead" data-i="qL">Her gün 5 soru, her soruya sadece 8 saniye. Araştırmaya vakit yok, bildiğin kadar puan!</p>
+<div class="quiz rv" id="qz">
+<div class="qtop"><span data-i="qn">Örnek soru</span><span>⏱ 8s · +10</span></div>
+<div class="tbar"><i id="qbar"></i></div>
+<div class="qq" data-i="qq">Işık yılı neyin birimidir?</div>
+<button class="opt" data-ok="0" data-i="o1">Zaman</button>
+<button class="opt" data-ok="1" data-i="o2">Mesafe</button>
+<button class="opt" data-ok="0" data-i="o3">Hız</button>
+<button class="opt" data-ok="0" data-i="o4">Enerji</button>
+<div class="qres" id="qres"></div>
+</div>
+<div class="qfacts rv"><span class="chip" data-i="c1">⏱ 8 saniye</span><span class="chip" data-i="c2">⭐ Doğru cevap +10 puan</span><span class="chip" data-i="c3">📅 Günde 5 soru</span><span class="chip" data-i="c4">🌍 Tarih, bilim, gizemler, yapay zeka</span></div>
+</div></section>
 
 <section id="prizes"><div class="wrap">
 <h2 data-i="prT">Dağıtılan ödüller</h2><p class="lead" data-i="prL">Her sezon ödül havuzu, davet yarışı ve çekiliş vardır. Güncel miktarlar uygulamanın ana ekranında yazar.</p>
@@ -96,6 +165,17 @@ footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;bor
 <div class="card prize rv"><div class="ico">⭐</div><h3 data-i="p4t">Sürpriz ödüller</h3><div class="big">+ Puan</div><p data-i="p4">Günlük giriş serisi, çark, quiz ve reklam izleme ile ekstra puan kazan.</p></div>
 </div>
 <p class="note" style="margin-top:22px" data-i="split">Paket gelirinin dağılımı: %50 ödül havuzu · %25 çekiliş · %25 hazine.</p>
+</div></section>
+
+<section id="past"><div class="wrap">
+<h2 data-i="paT">Geçmiş sezonlar ve dağıtılan ödüller</h2><p class="lead" data-i="paL">Her sezon sonunda ödüller kazananlara elle gönderilir ve dağıtım videosu yayınlanır.</p>
+<div class="tl">
+<div class="card prize rv"><span class="tag live" data-i="tg5">Devam ediyor</span><h3 data-i="s5t">Sezon 5</h3><p data-i="s5">Havuz 15 GRAM ile başladı, ilk 5 sıra 5-4-3-2-1 GRAM alır; paket arttıkça kazanan sayısı büyür. Davet yarışında ilk 3 kişiye 1'er GRAM. Bitiş: 30 Aralık.</p></div>
+<div class="card prize rv"><span class="tag" data-i="tg4">Ödüller dağıtıldı</span><h3 data-i="s4h">Sezon 4</h3><p data-i="s4p">Havuz 15 GRAM ile başladı, ilk 3 sıra ödüllendirildi. Davet yarışı için toplam 10 GRAM ödül vardı (5/3/2).</p></div>
+<div class="card prize rv"><span class="tag" data-i="tg3">Tamamlandı</span><h3 data-i="s3h">Sezon 3</h3><p data-i="s3p">İlk büyük sezon: 15 GRAM ödül havuzu ve ilk 3 sıra. Bu sezonun görev ve sıralama arşivi saklanıyor.</p></div>
+</div>
+<div id="vids" class="vids"></div>
+<div class="vcard rv" id="vcard"><span data-i="vc">🎬 Sezon sonu ödül dağıtım videoları resmi Telegram kanalında yayınlanır.</span><a class="btn" href="https://t.me/Taskonomix" target="_blank" rel="noopener" data-i="vcb">Kanala git</a></div>
 </div></section>
 
 <section id="links"><div class="wrap">
@@ -110,7 +190,7 @@ footer{padding:30px 0 50px;text-align:center;color:var(--mut);font-size:14px;bor
 <footer>© 2026 Taskonomix · <span data-i="foot">Telegram'da görev yap, ödül kazan.</span></footer>
 
 <script>
-var T={tr:{},en:{nHow:"How it works",nPrize:"Prizes",nLinks:"Links",h1:"Do tasks, win rewards.",sub:"Complete simple tasks inside Telegram, collect points and join season prizes and raffles.",cta:"🚀 Start on Telegram",ctaHow:"How it works?",howT:"How it works?",howL:"Start in 4 steps. No sign-up form, the app opens inside Telegram.",s1t:"Open the bot",s1:"Start @TaskonomixBot and enter the app.",s2t:"Do tasks",s2:"Finish tasks, spin the daily wheel, play the quiz and check the ad card.",s3t:"Collect points",s3:"Points lift you up the season ranking. Invite friends and earn a commission.",s4t:"Get rewards",s4:"Rewards are sent as GRAM to your TON wallet.",prT:"Rewards we give out",prL:"Every season has a prize pool, an invite contest and a raffle. Current amounts are shown on the app home screen.",p1t:"Season prize pool",p1:"The pool starts at 15 GRAM. As more people buy packages the pool grows and more people win.",p2t:"Invite contest",p2:"Top inviters win GRAM. Inviting with bots or fake accounts is forbidden and gets banned.",p3t:"Raffle",p3:"25% of package revenue is raffled among package buyers who did not win a ranking prize.",p4t:"Surprise rewards",p4:"Earn extra points with the daily streak, wheel, quiz and rewarded ads.",split:"Package revenue split: 50% prize pool · 25% raffle · 25% treasury.",liT:"Official links",liL:"Taskonomix official accounts.",disc:"Taskonomix is not investment advice and no earnings are guaranteed. Rewards are distributed under the season rules. Taskonomix is not responsible for rewards given by projects outside Taskonomix.",foot:"Do tasks on Telegram, win rewards."}};
+var T={tr:{},en:{nHow:"How it works",nPrize:"Prizes",nLinks:"Links",h1:"Do tasks, win rewards.",sub:"Complete simple tasks inside Telegram, collect points and join season prizes and raffles.",cta:"🚀 Start on Telegram",ctaHow:"How it works?",howT:"How it works?",howL:"Start in 4 steps. No sign-up form, the app opens inside Telegram.",s1t:"Open the bot",s1:"Start @TaskonomixBot and enter the app.",s2t:"Do tasks",s2:"Finish tasks, spin the daily wheel, play the quiz and check the ad card.",s3t:"Collect points",s3:"Points lift you up the season ranking. Invite friends and earn a commission.",s4t:"Get rewards",s4:"Rewards are sent as GRAM to your TON wallet.",prT:"Rewards we give out",prL:"Every season has a prize pool, an invite contest and a raffle. Current amounts are shown on the app home screen.",p1t:"Season prize pool",p1:"The pool starts at 15 GRAM. As more people buy packages the pool grows and more people win.",p2t:"Invite contest",p2:"Top inviters win GRAM. Inviting with bots or fake accounts is forbidden and gets banned.",p3t:"Raffle",p3:"25% of package revenue is raffled among package buyers who did not win a ranking prize.",p4t:"Surprise rewards",p4:"Earn extra points with the daily streak, wheel, quiz and rewarded ads.",split:"Package revenue split: 50% prize pool · 25% raffle · 25% treasury.",liT:"Official links",liL:"Taskonomix official accounts.",disc:"Taskonomix is not investment advice and no earnings are guaranteed. Rewards are distributed under the season rules. Taskonomix is not responsible for rewards given by projects outside Taskonomix.",foot:"Do tasks on Telegram, win rewards.",nWeb3:"Web3",nQuiz:"Quiz",nPast:"History",st1:"users",st2:"seasons completed / running",st3:"points welcome bonus",st4:"no deposit needed, start free",w3T:"Why does Web3 pay you?",w3L:"Web3 projects spend their budget on real users and communities instead of ad agencies. Taskonomix collects these tasks in one place.",f1t:"Project",f1:"A new game or project looks for users",f2t:"Task",f2:"It publishes a simple task on the platform",f3t:"You",f3:"You do the task and get to know the project",f4t:"Reward",f4:"You earn points and GRAM",w1t:"Do tasks, earn",w1:"Projects pay per task to win users. You comment, join a channel or try a game, and collect points in return.",w2t:"Your wallet, your rewards",w2:"Rewards are sent as GRAM straight to your own TON wallet. We never ask for passwords or card details.",w3t:"Transparent system",w3:"Season rules, the prize pool and the ranking are open to everyone. Payments can be seen on the blockchain.",w4t:"Why passive income matters",w4:"Relying on a single income is fragile. In Web3, tasks, community and early-participation rewards can become small extra income streams. Real passive income takes time, learning and patience: start small and stay consistent.",risk:"Taskonomix does not promise quick riches or fixed earnings. Rewards follow the season rules and crypto asset values can change. You can start without depositing anything; packages are optional. This page is not investment advice.",qT:"🧠 Daily Quiz",qL:"5 questions a day, only 8 seconds each. No time to search, score what you know!",qn:"Sample question",qq:"What is a light-year a unit of?",o1:"Time",o2:"Distance",o3:"Speed",o4:"Energy",c1:"⏱ 8 seconds",c2:"⭐ Correct answer +10 points",c3:"📅 5 questions a day",c4:"🌍 History, science, mysteries, AI",paT:"Past seasons and rewards given",paL:"After every season the rewards are sent to the winners by hand and a distribution video is published.",tg5:"Running",s5t:"Season 5",s5:"The pool started at 15 GRAM, the top 5 get 5-4-3-2-1 GRAM and more winners join as packages grow. Invite contest: 1 GRAM each for the top 3. Ends December 30.",tg4:"Rewards paid",s4h:"Season 4",s4p:"The pool started at 15 GRAM and the top 3 were rewarded. The invite contest had 10 GRAM in total (5/3/2).",tg3:"Completed",s3h:"Season 3",s3p:"The first big season: a 15 GRAM prize pool and the top 3. Its task and ranking archive is kept.",vc:"🎬 Season-end reward distribution videos are published on the official Telegram channel.",vcb:"Go to channel"}};
 var els=document.querySelectorAll('[data-i]');els.forEach(function(e){T.tr[e.dataset.i]=e.innerHTML});
 var cur='tr';
 function setL(l){cur=l;document.documentElement.lang=l;els.forEach(function(e){e.innerHTML=T[l][e.dataset.i]});document.getElementById('lang').textContent=l==='tr'?'EN':'TR';try{localStorage.setItem('l',l)}catch(x){}}
@@ -119,6 +199,17 @@ var sv;try{sv=localStorage.getItem('l')}catch(x){}
 if(sv==='en'||(!sv&&(navigator.language||'').slice(0,2)!=='tr'))setL('en');
 var c=document.getElementById('coins');
 for(var i=0;i<14;i++){var d=document.createElement('div');d.className='coin';d.textContent='T';d.style.left=(Math.random()*96)+'%';d.style.top=(-60-Math.random()*200)+'px';d.style.animationDuration=(9+Math.random()*10)+'s';d.style.animationDelay=(-Math.random()*14)+'s';c.appendChild(d)}
+/* Sezon ödül videoları: YouTube video ID'lerini buraya ekle, ör. VIDEOS=['abc123XYZ']; boşsa Telegram kanal kartı görünür */
+var VIDEOS=[];
+if(VIDEOS.length){var vb=document.getElementById('vids');VIDEOS.forEach(function(v){var d=document.createElement('div');d.className='vid';d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v+'" loading="lazy" allowfullscreen title="Taskonomix"></iframe>';vb.appendChild(d)})}
+var qz=document.getElementById('qz'),qres=document.getElementById('qres'),qbar=document.getElementById('qbar');
+function qReset(){qz.classList.remove('done');qres.textContent='';qz.querySelectorAll('.opt').forEach(function(o){o.classList.remove('ok','bad')});qbar.style.animation='none';void qbar.offsetWidth;qbar.style.animation=''}
+function qEnd(pick){qz.classList.add('done');var ok=qz.querySelector('.opt[data-ok="1"]');ok.classList.add('ok');var good=pick&&pick===ok;if(pick&&!good)pick.classList.add('bad');qres.textContent=good?(cur==='tr'?'✅ Doğru! +10 puan':'✅ Correct! +10 points'):(cur==='tr'?'⏰ Süre doldu / yanlış, tekrar dene':'⏰ Time up / wrong, try again');setTimeout(qReset,3500)}
+qz.querySelectorAll('.opt').forEach(function(o){o.onclick=function(){if(!qz.classList.contains('done'))qEnd(o)}});
+qbar.addEventListener('animationend',function(){if(!qz.classList.contains('done'))qEnd(null)});
+function cnt(el){var to=+el.dataset.to,s=null;function st(t){if(!s)s=t;var p=Math.min((t-s)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+var io2=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){cnt(x.target);io2.unobserve(x.target)}})},{threshold:.5});
+document.querySelectorAll('.cnt').forEach(function(e){io2.observe(e)});
 var io=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.15});
 document.querySelectorAll('.rv').forEach(function(e,i){e.style.transitionDelay=(i%4)*.08+'s';io.observe(e)});
 </script>
